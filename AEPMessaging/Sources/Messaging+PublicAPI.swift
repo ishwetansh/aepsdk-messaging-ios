@@ -149,6 +149,19 @@ import UserNotifications
         }
     }
 
+    /// Processes rich push media in a Notification Service Extension and attaches it to the content if present.
+    /// This forwards to `MessagingRichMedia.process` and is provided as a convenience Objective-C friendly entrypoint.
+    /// - Parameters:
+    ///   - request: The incoming notification request.
+    ///   - content: The mutable notification content to modify.
+    ///   - completion: Completion handler invoked with the modified content.
+    @objc(processRichMediaWithRequest:content:completion:)
+    static func processRichMedia(request: UNNotificationRequest,
+                                 content: UNMutableNotificationContent,
+                                 completion: @escaping (UNNotificationContent) -> Void) {
+        MessagingRichMedia.process(request: request, content: content, completion: completion)
+    }
+
     // MARK: - Private Helper Methods
 
     /// Determines whether the user's response to a notification has caused the application to open
