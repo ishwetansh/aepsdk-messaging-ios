@@ -10,17 +10,30 @@ Pod::Spec.new do |s|
   s.license      = { :type => "Apache License, Version 2.0", :file => "LICENSE" }
   s.author       = "Adobe Experience Platform Messaging SDK Team"
   s.source       = { :git => 'https://github.com/adobe/aepsdk-messaging-ios.git', :tag => s.version.to_s }
-  
-  s.platform = :ios, "12.0"
+
+  s.platform      = :ios, "12.0"
   s.swift_version = '5.1'
 
   s.pod_target_xcconfig = { 'BUILD_LIBRARY_FOR_DISTRIBUTION' => 'YES' }
-  s.dependency 'AEPCore', '>= 5.8.0', '< 6.0.0'
-  s.dependency 'AEPServices', '>= 5.8.0', '< 6.0.0'
-  s.dependency 'AEPEdge', '>= 5.0.2', '< 6.0.0'
-  s.dependency 'AEPEdgeIdentity', '>= 5.0.0', '< 6.0.0'
-  s.dependency 'AEPMessagingLiveActivity', '>= 5.7.0', '< 6.0.0'
 
-  s.source_files = 'AEPMessaging/Sources/**/*.swift'
+  s.default_subspec = 'Main'
+
+  # Main SDK — requires AEPCore and related dependencies.
+  # Use in your main app target: pod 'AEPMessaging'
+  s.subspec 'Main' do |main|
+    main.dependency 'AEPCore',                  '>= 5.8.0', '< 6.0.0'
+    main.dependency 'AEPServices',              '>= 5.8.0', '< 6.0.0'
+    main.dependency 'AEPEdge',                  '>= 5.0.2', '< 6.0.0'
+    main.dependency 'AEPEdgeIdentity',          '>= 5.0.0', '< 6.0.0'
+    main.dependency 'AEPMessagingLiveActivity', '>= 5.7.0', '< 6.0.0'
+    main.source_files = 'AEPMessaging/Sources/**/*.swift'
+  end
+
+  # Lightweight rich-push helper for Notification Service Extensions.
+  # No AEPCore/AEPServices dependencies — safe for use in app extensions.
+  # Use in your NSE target: pod 'AEPMessaging/Notification'
+  s.subspec 'Notification' do |notif|
+    notif.source_files = 'AEPMessagingNotification/Sources/**/*.swift'
+  end
 
 end

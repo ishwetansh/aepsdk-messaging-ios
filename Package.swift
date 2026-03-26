@@ -20,7 +20,10 @@ let package = Package(
     platforms: [.iOS(.v12)],
     products: [
         .library(name: "AEPMessaging", targets: ["AEPMessaging"]),
-        .library(name: "AEPMessagingLiveActivity", targets: ["AEPMessagingLiveActivity"])
+        .library(name: "AEPMessagingLiveActivity", targets: ["AEPMessagingLiveActivity"]),
+        // Lightweight rich-push helper for Notification Service Extensions.
+        // No AEPCore/AEPServices dependencies — safe for use in app extensions.
+        .library(name: "AEPMessagingNotification", targets: ["AEPMessagingNotification"])
     ],
     dependencies: [
         .package(url: "https://github.com/adobe/aepsdk-core-ios.git", .upToNextMajor(from: "5.8.0")),
@@ -42,6 +45,10 @@ let package = Package(
         .target(
             name: "AEPMessagingLiveActivity",
             path: "AEPMessagingLiveActivity/Sources/"
+        ),
+        .target(
+            name: "AEPMessagingNotification",
+            path: "AEPMessagingNotification/Sources/"
         )
     ]
 )

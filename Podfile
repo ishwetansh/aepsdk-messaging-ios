@@ -68,6 +68,10 @@ target 'MessagingDemoApp' do
   app_main
 end
 
+target 'NotificationService' do
+  pod 'AEPMessaging/Notification', :path => './'
+end
+
 target 'MessagingDemoAppObjC' do
   app_main
 end
